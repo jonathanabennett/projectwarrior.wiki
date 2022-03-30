@@ -1,0 +1,12 @@
+* Welcome to the projectwarrior wiki!
+Here, you can find several instructions and tutorial pages as well as a "philosophy of Projectwarrior" page.
+* Getting Started
+** Installation
+- [[file:prerequisites.org][Installing the Prerequisites]]
+- [[file:install.org][Installation Instructions]]
+** Configuration
+[[file:config.org][Config]] contains an annotated example configuration, which details how the default configuration works and what options the typical user would want to redefine.
+
+The [[file:lisp.org][Lisp]] tutorial covers the basics of Lisp needed to edit your configuration.
+** Philosophy and Use
+Read over the [[file:philosophy.org][Philosophy of Projectwarrior]] page to understand the design choices made in the project and to see potential uses. Or review the [[file:examples.org][Examples]] page to see it in action.
