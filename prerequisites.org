@@ -1,0 +1,8 @@
+#+TITLE: Prerequisites
+
+Projectwarrior is written in Common Lisp and requires a basic Common Lisp setup in order to run. Ensure that the following are correctly configured on your system:
+
+1. Projectwarrior is tested and developed on [[http://www.sbcl.org/index.html][Steel Bank Common Lisp]]. It does not use any SBCL specific code to my knowledge, and the Common Lisp spec is very clearly defined and followed by most implementation. If you test it using a different implementation, please submit an issue so I can resolve it.
+2. [[https://www.quicklisp.org/beta/][Quicklisp]] is the package manager for Common Lisp. This is used to download and install the 3rd party Common Lisp systems needed for Projectwarrior to run.
+
+Both of these websites have pretty clear guides on how to install them for most operating systems. If you need help with a specific setup, please submit an issue and I will work on it.

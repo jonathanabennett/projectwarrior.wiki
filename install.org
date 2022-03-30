@@ -1,0 +1,18 @@
+#+TITLE: Install
+
+* Prerequisites
+Projectwarrior is tested and developed on MacOS and Linux. I have not tested it on Windows, but I have no reason to believe it wouldn't work. Please submit an issue if it doesn't so I can resolve it.
+
+See the [[file:prerequisites.org][Prerequisites]] before proceeding.
+
+* Installation
+Once you have SBCL (or another lisp) and Quicklisp setup, follow the steps below to install Projectwarrior.
+
+1) Clone the repository (or download the release) into your local-projects folder (typically =~/quicklisp/local-projects=)
+2) In the =projectwarrior= directory, run =make build= to build the projectwarrior executable.
+3) Run =make install= to copy the =project= executable to =~/.bin=. If you need it to be elsewhere on your path, please skip this step and manually =mv= it to wherever you need it to be.
+
+Steps 2 and 3 can be combined with =make build && make install=.
+
+* Post-installation
+When you run =project= for the first time, it will create a default configuration file for you. You can edit this configuration file to set it up however works best for you.

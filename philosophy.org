@@ -1,0 +1,83 @@
+#+TITLE: Philosophy
+
+* TL;DR
+Most command line todo applications (taskwarrior, todo.txt, etc) are built to manage tasks. If you think tasks in the style of GTD, that is "the next physical, visible thing to move a project forward", you will find that you have lots of small tasks under the same project. This makes reviewing your projects hard.
+
+Projectwarrior provides a way to manage and review projects (anything that needs to be done and takes more than one tasks to complete) the same way you manages tasks via taskwarrior, et al.
+
+* Task Management
+The most important tool in my productivity toolbox is =taskwarrior=. I use it all the time to keep track of the individual tasks which I need to do. I keep tons of tasks in my =taskwarrior= list. In an average week, I will have 65-85 tasks in my task week. During a busy week, I can get into the triple digits. This is only possible because I review my tasks regularly and make decisions about which tasks are still active, which tasks got completed without being marked done in my list, and which tasks have been made irrelevant by events and need to be deleted.
+
+** Existing Tools
+The main existing tool for reviews in =taskwarrior= is =tasksh=. =tasksh= is a great tool for looking at every task. It puts each task up, one by one, and asks you what you want to do with it. but when you have 85 tasks, it very quickly gets overwhelming.
+
+*** Detour: What is a task?
+The reason it gets overwhelming quickly is not because there are so many things to review, though that is part of it. The reason is because the size of the things being reviewed is too small.
+
+Tasks are meant to be the atoms of the productivity world: small, plentiful, and indivisible. So "Write proposal paper" is probably not a task, it is probably a project. Writing your proposal probably requires you to gather some data, create an outline, write a draft, proofread it, and then finally create the final draft. Each of these should be their own task under the project "Write proposal paper".
+
+When I create tasks, my goal is to make all tasks small enough that I can finish them in a single sitting. This isn't always possible, and "a single sitting" means something very different in my "Spring Wardrobe Update" project than it does in my "Release next version of projectwarrior" project, but that is still my goal in each task.
+
+But if you are making tasks which are small enough that they represent a single, atomic unit of work on a project and you have more than a few projects, your task list will rapidly balloon beyond the point at which =tasksh= is helpful for reviews.
+
+*** The Math of Tasksh
+Consider my average week of 75 items. Let's say it takes me 10 seconds per item to read it, think through the due date and annotations and tags listed, and decide if I need to modify/complete/delete it. That 12 1/2 minutes spent just reading my tasks.
+
+But that's ok, you say. It's a weekly review and those 12 or 13 minutes are well worth it to get a bird's eye view of your productivity landscape. But I don't have a bird's eye view of my productivity landscape at the end of a =tasksh review= session, because I haven't looked at the forest, I've looked at each individual tree.
+
+Having examined each individual tree, I now /still/ need to look at the forest. I need to find any projects which don't have tasks associated with them. I need to find areas in my life which don't have projects. I need to think about the tasks in their contexts and decide what priority to give each one.
+
+* Level of Abstraction
+The reason that =tasksh review= does not leave me with a bird's eye view is that the level of abstraction is wrong. If you think of your productivity system as a /system/ (like a program or application), then it quickly becomes clear that task-by-task is the wrong level of abstraction for reviewing.
+
+** Doing vs Reviewing
+Whenever you are thinking about something, it is important to use the right level of abstraction. Tasks and projects represent two different levels of abstraction in the productivity world, and it is important to use the right one for the task at hand.
+
+** Tasks for doing
+The main reason I love =taskwarrior= is that it is perfectly optimized for tasks. With a pair of keystrokes (=t=), I have a list of 40 tasks which I could be working on, sorted by an urgency algorithm which puts the next thing I need to do in the top half of the table almost 100% of the time. With a few more keystrokes to tell it where I am (physically or mentally) or what project I'm working on, and I'm looking at a list of 5-10 tasks, every one of which I could reasonably work on right now and be "on task."
+
+And because my tasks are the smallest, atomic unit of work I can do to move a project forward, I can jump in immediately and know exactly what to do. That work might take me 20 minutes (clear desk) or 2 hours (select questions for Unit 9 test), but in each case, there is no additional planning required. The planning has all been done.
+
+** Projects for reviewing
+But the purpose of a review is not to consider the smallest, atomic unit of work for each project. Rather, we are trying to understand the entirety of our responsibilities. Trying to do that by looking at tasks is like trying to diagnose a sick person by looking at each individual cell.
+
+Instead, we need to step up to a higher level of abstraction. In the case of person, we're going to step up to organ and systems. In the case of productivity, we need to step up to the level of projects.
+
+Projects, defined here as "anything that needs to be done which will take more than 1 atomic unit of work to complete", are different from tasks. Projects are larger, longer lasting, have higher stakes if they aren't finished, and often require more definition to understand the desired end-state.
+
+These differences are the reason that =taskwarrior= and =tasksh= are ill-suited for reviews.
+
+*** Projects are Larger.
+Since a project takes more than a single "unit" of work to complete, it is larger than a task by definition. Being larger, they are applied to more than one task (more than one task belongs to a project). This means that reviewing task-by-task the way that =tasksh= has you review will result in looking at the same project more than once. And because the tasks in =tasksh= aren't grouped by project, you will encounter the project multiple times spread throughout the review.
+
+This is inefficient because it forces you to re-think about each project every time it comes up. It also forces you to hold the whole state of the project in your memory rather than having the computer show it to you (did I already see the task which this task depends on or not? Is this task higher priority than that task I haven't seen yet?). If I could recall the full state of a project from a short slug of the sort stored in the project field of a taskwarrior task, I wouldn't need a task manager.
+
+*** Projects are Longer Lasting.
+While some projects may be pretty short lived, most projects are around for several weeks. The facts around these projects change over time and it is often helpful to track these changes and think about them during the review process.
+
+But since taskwarrior attaches all metadata to individual tasks, the ability to track data for projects (which consist of multiple tasks) is limited. One approach is to create "project" tasks which hold that metadata and then have regular tasks which those projects depend on. Then you can write custom filters for those tasks which remove them from the =task next= report and creates a separate =task project-tasks= report so you can review them there. But there are several problems with this.
+
+1) You are mixing levels of abstraction. Those project tasks are not the same as the task tasks on your list.
+2) When you mark a project task "done", that shouldn't count as a completed task for your task completion stats (if you use those), yet it would count.
+3) Some task fields don't make sense when applied to projects, =project= most obviously.
+4) Some information about projects isn't represented in taskwarrior. For example, projects belong to Areas of Focus, but taskwarrior does not have that. Projects also have lists of tags which should be applied to all of their tasks, taskwarrior has no way to do that.
+
+*** Projects have higher stakes if they aren't finished.
+Very rarely do you get in trouble for not completing a task. Instead, the problem is failing to complete a project. The boss doesn't care if you've done your research. The boss cares if the proposal paper has been completed.
+
+But a full =tasksh= review does not tell you if you have made progress toward completing you projects, only whether or not you are moving forward on individual tasks. It is possible to be completing lots of tasks without actually accomplishing anything important.
+
+*** Projects often require more definition to understand their desired end-state.
+A task is done when the work is done. How do I know the Unit 9 tests are graded? When each test in the "to be graded" stack has been moved to the "has been graded" stack. Because a task is a single, atomic "unit" of work, the task is done when that unit of work is done.
+
+Some projects are similar. "Read Beowulf" is a project (it's more than a single "unit" of work), but it's quite clear what "done" looks like. The project is done when you finish the last word on the last page.
+
+But other projects have much more amorphous or unclear end-states. When is the "Organize Library" project done? Well, that depends on which library you're organizing and how it needs to be organized. "Done" would look very different if you are librarian who is setting up a new wing to the public library than it would if you want to make it easier to find a book on your personal bookshelf.
+
+David Allen's Natural Planning model does not consider actual tasks until the final step of the process. It begins by examining purpose and principles, then moves on to defining the desired outcome (stated clearly and positively), then brainstorming, organization, and finally defining tasks.
+
+Taskwarrior does not have a way to easily capture any of this other than the final step. Therefore, you cannot see any of that work during the /review/ phase. Frequently, you don't need to review your principles and purpose during the /do/ phase, but it is important to at least see the brainstorming and organization when reviewing your work to see if anything is missing.
+** The right tool for the job
+As I hope you can see, I think taskwarrior is a fantastic tool for tracking, organizing, and doing tasks. I strongly recommend it (or something like it) to everybody. But I don't think it's the best tool for tracking, organizing, and managing projects.
+
+Because notice the verb switch there. When working with projects, we do not "do" them, we manage them. This is not a semantic point, this is a real difference. It requires different ways of viewing, interacting with, and structuring projects as compared to tasks.
